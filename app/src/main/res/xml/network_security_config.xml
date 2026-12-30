@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Enforce TLS by default with system trust anchors.
+    Never disable certificate validation globally.
+    Device-specific TOFU certificate pinning (e.g., Android TV Remote v2, Samsung Tizen WSS,
+    LG webOS WSS) is handled explicitly per-device in TlsPinningManager backed by Android Keystore.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <!-- Allow cleartext only for RFC1918/local-link device discovery (SSDP XML),
+         Sony Bravia local HTTP PSK mode, legacy LG webOS WS, and local Wi-Fi IR hubs. -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="true">local</domain>
+    </domain-config>
+</network-security-config>
